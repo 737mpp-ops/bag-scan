@@ -1,0 +1,18 @@
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const ctx = vm.createContext({});
+vm.runInContext(readFileSync(new URL('../lib.js', import.meta.url), 'utf8') + ';this.t={makeFilter,fold,matchesSince,hermesNews}', ctx);
+const { makeFilter, fold, matchesSince, hermesNews } = ctx.t;
+const it = (b, t, eur, x = {}) => ({ b, t, eur, s: 'fp', c: 2, f: 10, text: ' ' + fold(`${b} ${t}`) + ' ', ...x });
+const birkin = it('Hermès', 'Birkin 25 Noir Togo 2025', 20000);
+const yes = f => assert.ok(makeFilter(f)(birkin), JSON.stringify(f)), no = f => assert.ok(!makeFilter(f)(birkin), JSON.stringify(f));
+yes({ q: 'биркин 25' }); yes({ q: 'hermes black' }); yes({ q: 'Hermès' }); yes({ brands: ['Hermès'], max: 20000 }); yes({ cond: 2 }); yes({ q: 'черна' });
+no({ q: 'birkin 30' }); no({ q: '02' }); no({ q: 'irkin' }); no({ max: 100 }); no({ cond: 1 }); no({ drop: true });
+assert.equal(matchesSince([birkin], { q: 'birkin' }, 9).length, 1);
+assert.equal(matchesSince([birkin], { q: 'birkin' }, 10).length, 0);
+const ev = { events: [{ t: 5, kind: 'color', item: { family: 'evelyne' } }, { t: 5, kind: 'model', item: { family: 'saut' } }, { t: 5, kind: 'store', item: { family: 'evelyne' } }] };
+assert.equal(hermesNews(ev, { model: true }, [], 4).length, 1);
+assert.equal(hermesNews(ev, { model: true }, ['evelyne'], 4).length, 2);
+assert.equal(hermesNews(ev, { model: true }, ['evelyne'], 5).length, 0);
+console.log('OK');

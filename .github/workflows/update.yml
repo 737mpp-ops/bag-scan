@@ -1,0 +1,38 @@
+name: Обновяване на обявите
+on:
+  schedule:
+    - cron: '17 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['tools/**', '.github/workflows/update.yml']
+permissions:
+  contents: write
+  actions: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Предишни обяви
+        run: |
+          mkdir -p out
+          if git fetch --depth 1 origin data; then git show FETCH_HEAD:listings.json > old.json || rm -f old.json; fi
+      - name: Четене на магазините
+        run: python3 tools/fetch.py out/listings.json old.json
+      # Клонът data винаги има само един запис, за да не расте хранилището.
+      - name: Записване
+        run: |
+          cd out
+          git init -q -b data
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add listings.json
+          git commit -qm 'Нови обяви'
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
+      # GitHub спира разписанието след 60 дни без промени; това го държи включено.
+      - name: Поддържане на разписанието
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/update.yml/enable" || true

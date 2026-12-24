@@ -1,0 +1,24 @@
+name: Съобщение за нов модел на Hermès
+on:
+  push:
+    branches: [main]
+    paths: [data/hermes.json]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      # Назначеният човек получава имейл и известие в приложението GitHub.
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          git show "$BEFORE:data/hermes.json" > before.json 2>/dev/null || { echo 'Първи запис, няма с какво да се сравни'; exit 0; }
+          TITLE=$(python3 tools/notify.py before.json data/hermes.json body.md)
+          if [ -n "$TITLE" ]; then
+            gh issue create --title "$TITLE" --body-file body.md --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi

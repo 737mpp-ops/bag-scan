@@ -1,0 +1,70 @@
+{
+ "sources": [
+  {
+   "name": "PurseBop",
+   "date": "2026-10-03",
+   "url": "https://www.pursebop.com/hermes-introduces-6-new-bags-for-spring-summer-2027/"
+  },
+  {
+   "name": "PurseBop",
+   "date": "2026-06-27",
+   "url": "https://www.pursebop.com/hermes-enters-a-new-era-with-fresh-bags-for-mens-spring-summer-2027/"
+  }
+ ],
+ "models": [
+  {
+   "name": "Saut",
+   "text": "Нова мека чанта тип хобо, отворена отгоре, с дълга дръжка и катинарче.",
+   "season": "Пролет/лято 2027",
+   "src": 0
+  },
+  {
+   "name": "Bridlelock",
+   "text": "Обновена версия на Toolbox от 2010 г. с една тръбна дръжка и нова закопчалка.",
+   "season": "Пролет/лято 2027",
+   "src": 0
+  },
+  {
+   "name": "Rênes",
+   "text": "Изчистена чанта без видим обков, затваря се с кожени връзки. Няколко размера.",
+   "season": "Пролет/лято 2027",
+   "src": 0
+  },
+  {
+   "name": "Collier de Chien To Go",
+   "text": "Мини чанта тип плик по модел от 50-те години.",
+   "season": "Пролет/лято 2027",
+   "src": 0
+  },
+  {
+   "name": "Mangeoire PM Chaîne Torsade",
+   "text": "Нов прочит на чантата кофа от 1949 г. с кръгли отвори и метална дръжка.",
+   "season": "Пролет/лято 2027",
+   "src": 0
+  },
+  {
+   "name": "Toron",
+   "text": "Раница във форма на кофа с мрежа и кожа.",
+   "season": "Пролет/лято 2027",
+   "src": 0
+  },
+  {
+   "name": "Kelly Hobo",
+   "text": "По-мека версия на So Kelly с вградена дръжка за рамо.",
+   "season": "Пролет/лято 2027",
+   "src": 0
+  },
+  {
+   "name": "Militaire Canvas Bucket",
+   "text": "Кофа от здрав плат с кожени кантове, от мъжката колекция.",
+   "season": "Пролет/лято 2027",
+   "src": 1
+  },
+  {
+   "name": "Duffle Seabag",
+   "text": "Възроден платнен модел от 40-те години с верижка на дръжката.",
+   "season": "Пролет/лято 2027",
+   "src": 1
+  }
+ ]
+}

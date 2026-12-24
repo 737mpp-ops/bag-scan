@@ -14,6 +14,7 @@ import unicodedata
 import urllib.request
 import urllib.robotparser
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
 UA = 'BagScan/1.0'
 PER_STORE = 900   # най-новите чанти от всеки магазин
@@ -273,11 +274,14 @@ def main(out, old_path=None):
     now = int(time.time())
     old_stores = {s['id']: s for s in old.get('stores', [])}
     stores, items = [], []
+    # Различните магазини се четат едновременно, всеки със своите паузи.
+    pool = ThreadPoolExecutor(len(STORES))
+    jobs = {st[0]: pool.submit(read_store, st[2]) for st in STORES}
     for sid, name, base, country, currency in STORES:
         prev = {i['id']: i for i in old.get('items', []) if i['s'] == sid}
         info = {'id': sid, 'name': name, 'url': base, 'country': country, 'currency': currency}
         try:
-            cur, new = read_store(base)
+            cur, new = jobs[sid].result()
             info.update(currency=cur or currency, checked=now)
             new = merge(new, prev, now)
         except Exception as e:

@@ -21,7 +21,7 @@ jobs:
           mkdir -p out
           if git fetch --depth 1 origin data; then git show FETCH_HEAD:listings.json > old.json || rm -f old.json; fi
       - name: Четене на магазините
-        run: python3 tools/fetch.py out/listings.json old.json
+        run: python3 tools/shops.py out/listings.json old.json
       # Клонът data винаги има само един запис, за да не расте хранилището.
       - name: Записване
         run: |

@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths: [data/hermes.json]
+  workflow_dispatch: # ръчна проба: праща пробно съобщение
 permissions:
   contents: read
   issues: write
@@ -17,6 +18,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           BEFORE: ${{ github.event.before }}
         run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            gh issue create --title 'Проба: така ще идва съобщение за нов модел на Hermès' --body 'Това е само проба. Може да го затвориш.' --assignee "$GITHUB_REPOSITORY_OWNER"
+            exit 0
+          fi
           git show "$BEFORE:data/hermes.json" > before.json 2>/dev/null || { echo 'Първи запис, няма с какво да се сравни'; exit 0; }
           TITLE=$(python3 tools/notify.py before.json data/hermes.json body.md)
           if [ -n "$TITLE" ]; then

@@ -28,6 +28,14 @@ class T(unittest.TestCase):
         self.assertEqual([e['kind'] for e in h.update(d, 'fr', [('H069523CKBS', '', '', 4500)], 400)], ['store'])
         self.assertEqual(d['items']['H087914CK18']['name'], 'Besace Attelee')
 
+    def test_partial(self):
+        d = new()
+        h.update(d, 'nl', [('H087914CK18', 'Besace bag', 'Red', 1000), ('H069523CKBS', 'Halzan bag', 'Red', 4500)], 100)
+        h.update(d, 'nl', [('H087914CK18', '', '', 1000)], 200, partial=True)
+        self.assertEqual(d['items']['H069523CKBS']['last']['nl'], 200)
+        h.update(d, 'nl', [('H087914CK18', '', '', 1000)], 300)
+        self.assertEqual(d['items']['H069523CKBS']['last']['nl'], 200)
+
     def test_bad_row(self):
         with self.assertRaises(SystemExit): h.parse(['H087914CK18;x;y'])
 

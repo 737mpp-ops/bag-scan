@@ -203,7 +203,7 @@ function resultsHtml() {
   const canWatch = f.q || f.brands.length || f.min || f.max || f.stores.length;
   return `<div class="bar"><span class="soft small">${plural(list.length, 'чанта', 'чанти')}</span>
       <select id="sort" aria-label="Подреждане">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${f.sort === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
-    ${canWatch ? `<p><button class="btn wide" data-act="watch">${ico('bell')}Кажи ми, когато излезе нова такава</button></p>` : ''}
+    ${canWatch ? `<p><button class="btn wide" data-act="watch">${ico('bell')}Извести ме за нова такава</button></p>` : ''}
     ${list.length ? grid(list.slice(0, S.shown)) + (list.length > S.shown ? '<div id="more" class="empty"><p class="soft">Зареждам още…</p></div>' : '')
       : empty('Няма такава чанта в момента', 'Махни част от филтрите или си направи известие, за да разбереш, щом се появи.', '<button class="btn" data-act="clear">Изчисти филтрите</button>')}`;
 }
@@ -307,6 +307,7 @@ function alertsScreen() {
   const names = f => S.hermes?.list.find(i => i.family === f)?.name || f;
   return `<div class="page">${plainHead('Известия')}${pushNote()}
     <h2>Hermès</h2><ul class="list">${sw('model', 'Нови модели', 'Модел, който досега го е нямало онлайн')}${sw('version', 'Нови размери и версии', 'Познат модел в нова изработка')}${sw('color', 'Нови цветове', 'На всички модели; идват често')}</ul>
+    <p class="section-note"><br>Проверяваме три пъти на ден. Чантите, които свършват за минути, се хващат по-добре с ${link('https://baguseek.com/hermes/online-store-bag-restock-alerts', '', 'безплатните имейли на BagUSeek')}.</p>
     ${S.follow.length ? `<h2>Следени модели</h2><ul class="list">${S.follow.map(f => `<li><span class="grow"><strong>${esc(names(f))}</strong></span><button class="btn" data-act="follow" data-v="${esc(f)}">Махни</button></li>`).join('')}</ul>` : ''}
     <h2>Втора употреба</h2>
     ${S.alerts.length ? `<ul class="list">${S.alerts.map(a => { const n = freshFor(a).length; return `<li><a href="#/alert/${a.id}"><strong>${esc(alertName(a))}</strong><span class="soft small">${alertText(a)}</span></a>${n ? `<span class="count">${plural(n, 'нова', 'нови')}</span>` : ''}</li>`; }).join('')}</ul>`
@@ -356,7 +357,7 @@ function settingsScreen() {
       <p><strong>Android:</strong> инсталираното приложение проверява и само, но Chrome решава кога, обикновено до веднъж на ден.</p>
       <p><strong>iPhone:</strong> iOS не позволява такава проверка на заден план.</p>
       <p><strong>Имейл и телефон чрез GitHub:</strong> при нов модел на Hermès собственикът на приложението получава съобщение от GitHub. С приложението GitHub на телефона то идва като известие, и на iPhone.</p></div>
-    <h2>Откъде са данните</h2><div class="note"><p><strong>Hermès:</strong> списъкът с дамски чанти на онлайн магазините в ${S.hermes ? Object.values(S.hermes.stores).map(s => s.name).join(', ') : 'Европа'}, проверяван веднъж на ден. Белгия, Италия и Полша предлагат почти същото като Нидерландия. „Нов“ значи, че не сме го виждали при предишните проверки.</p>
+    <h2>Откъде са данните</h2><div class="note"><p><strong>Hermès:</strong> списъкът с дамски чанти на онлайн магазините в ${S.hermes ? Object.values(S.hermes.stores).map(s => s.name).join(', ') : 'Европа'}, проверяван три пъти на ден, около часовете, в които обикновено пускат нови чанти. Белгия, Италия и Полша предлагат почти същото като Нидерландия. „Нов“ значи, че не сме го виждали при предишните проверки.</p>
       <p>Birkin, Kelly и Constance почти никога не се пускат онлайн. Те се продават в бутиците.</p>
       <p>${link(HERMES + 'nl/en/category/women/bags-and-small-leather-goods/bags-and-clutches/', '', 'Отвори чантите в сайта на Hermès')}</p></div>
     ${d ? `<ul class="list">${d.stores.map(s => `<li>${link(s.url, 'grow', `<strong>${esc(s.name)}</strong><span class="soft small">${COUNTRY[s.country]}${s.error ? (s.checked ? `, не отговаря от ${ago(s.checked).replace('преди ', '')}` : ', не отговаря') : ''}</span>`)}<span class="soft num">${s.count}</span></li>`).join('')}</ul>
@@ -387,8 +388,8 @@ function render(keepScroll) {
   if (r.name.startsWith('alert')) countAlert();
   scrollTo(0, y);
   lastY = y;
-  badge();
   if (r.name === '' && S.hermes) seeHermes();
+  badge();
 }
 
 let lastY = 0;

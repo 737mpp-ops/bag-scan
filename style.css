@@ -33,7 +33,8 @@ svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width:
 .wordmark { color: var(--citron); font-size: 1.1rem; }
 .search { display: flex; gap: 8px; margin-top: 12px; }
 .search label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; background: #fff; color: #2b1433; border-radius: 12px; padding: 0 12px; }
-.search input { flex: 1; min-width: 0; border: 0; background: none; color: #2b1433; height: 48px; outline: none; }
+.search input { flex: 1; min-width: 0; border: 0; background: none; color: #2b1433; height: 48px; outline: none; box-shadow: none; }
+.search input:focus-visible { outline: none; box-shadow: none; }
 .search input::placeholder { color: #6c5d73; }
 .search label:focus-within { box-shadow: 0 0 0 3px var(--citron); }
 .search .btn { background: #4a2a55; color: #fff; border: 0; }

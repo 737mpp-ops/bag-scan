@@ -5,6 +5,7 @@ python3 tools/hermes.py МАГАЗИН < редове      (МАГАЗИН: nl, 
 Всеки ред: КОД;име;цвят;цена   например  H087914CK18;Besace Attelee bag;Beige/Natural;6700
 Име и цвят може да липсват, ако кодът вече е познат. Редовете TOTAL се пропускат.
 --old         редовете са от по-стара снимка: само се запомнят като вече виждани
+--partial     не всички страници са прочетени: липсващите чанти остават онлайн
 --time СЕК    час на проверката (по подразбиране сега)
 """
 import argparse
@@ -79,7 +80,7 @@ def parse(lines):
     return rows
 
 
-def update(data, store, rows, now, old=False):
+def update(data, store, rows, now, old=False, partial=False):
     """Връща новите събития. Първата проверка на магазин само запомня какво има."""
     items = data['items']
     info = data['stores'].setdefault(store, {**STORES[store], 'checked': 0})
@@ -112,6 +113,10 @@ def update(data, store, rows, now, old=False):
         if not old:
             it['last'][store] = now
     if not old:
+        if partial and info['checked']:
+            for it in items.values():
+                if it['last'].get(store) == info['checked']:
+                    it['last'][store] = now
         info['checked'] = now
         data['updated'] = now
         data.setdefault('since', now)
@@ -123,6 +128,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('store', choices=STORES)
     ap.add_argument('--old', action='store_true')
+    ap.add_argument('--partial', action='store_true')
     ap.add_argument('--time', type=int, default=int(time.time()))
     a = ap.parse_args()
     data = {'v': 1, 'updated': 0, 'stores': {}, 'items': {}, 'events': []}
@@ -132,7 +138,7 @@ def main():
     rows = parse(sys.stdin)
     if not rows:
         raise SystemExit('Няма редове: списъкът не е променен.')
-    events = update(data, a.store, rows, a.time, a.old)
+    events = update(data, a.store, rows, a.time, a.old, a.partial)
     with open(FILE, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
         f.write('\n')
